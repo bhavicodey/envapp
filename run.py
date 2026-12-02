@@ -1,4 +1,4 @@
-"""firescout launcher.   python run.py   ->   opens http://127.0.0.1:8000
+"""haze launcher.   python run.py   ->   opens http://127.0.0.1:8000
 
 First run sets everything up for you:
   1. creates .env from .env.example if it's missing
@@ -32,7 +32,7 @@ def ensure_env_file() -> None:
     if current and current != "your-gcp-project-id":
         return
 
-    print("\n  firescout needs your google cloud project id (the one registered for earth engine).")
+    print("\n  haze needs your google cloud project id (the one registered for earth engine).")
     print("  find it at https://console.cloud.google.com  (it looks like  my-project-12345)\n")
     try:
         project = input("  paste your project id and press enter: ").strip()
@@ -78,6 +78,6 @@ if __name__ == "__main__":
 
     import uvicorn
 
-    print(f"\n  firescout is running at {URL}  (press ctrl+c to stop)\n")
+    print(f"\n  haze is running at {URL}  (press ctrl+c to stop)\n")
     threading.Timer(1.5, lambda: webbrowser.open(URL)).start()
     uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, log_level="warning")

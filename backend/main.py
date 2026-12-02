@@ -1,4 +1,4 @@
-"""FireScout API + static frontend.  Run:  python run.py"""
+"""Haze API + static frontend.  Run:  python run.py"""
 import calendar as cal
 import hashlib
 import json
@@ -22,7 +22,7 @@ from . import passes as P
 from . import health as H
 
 log = logging.getLogger("firescout")
-app = FastAPI(title="FireScout")
+app = FastAPI(title="Haze")
 
 _cache: dict = {}
 

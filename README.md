@@ -1,4 +1,4 @@
-# firescout
+# haze
 
 Fires, smoke and burn scars from space, 2000 to today, on one globe. Powered by Google Earth Engine.
 

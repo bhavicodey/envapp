@@ -65,7 +65,7 @@
     const r = await api("hotspots", { start, end, ...areaParams(), confidence: conf });
     const cols = ["date", "latitude", "longitude", "product", "confidence", "confidence_class", "brightness_k"];
     const rows = r.records.map((x) => ({ ...x }));
-    download(`firescout_hotspots_${conf}_${tag()}_${start}_to_${end}.csv`, csvBlob(toCSV(rows, cols)));
+    download(`haze_hotspots_${conf}_${tag()}_${start}_to_${end}.csv`, csvBlob(toCSV(rows, cols)));
     say(`${rows.length.toLocaleString()} hotspot records saved (${conf} confidence, ${start} → ${end})${r.truncated ? ". Some days hit the 5,000-rows-per-month cap; shorten the range or shrink the area for the rest" : ""}.`, "ok");
   }));
 
@@ -75,7 +75,7 @@
     const r = await api("monthly_summary", { end: iso(state.end), ...areaParams(), months });
     const cols = ["month", "product", "days_in_month", "days_observed", "days_with_fire", "hotspot_days",
       "mean_daily_hotspots", "max_daily_hotspots", "peak_date", "area", "note"];
-    download(`firescout_monthly_summary_${tag()}_${r.months[0]}_to_${r.months[r.months.length - 1]}.csv`, csvBlob(toCSV(r.rows, cols)));
+    download(`haze_monthly_summary_${tag()}_${r.months[0]}_to_${r.months[r.months.length - 1]}.csv`, csvBlob(toCSV(r.rows, cols)));
     say(`Saved ${r.months.length} months.`, "ok");
   }));
 
@@ -90,7 +90,7 @@
     }));
     const cols = ["date", "weekday", "fire_hotspots", "observations", "status", "query_lat", "query_lon", "radius_km"];
     const ym = `${c.year}-${String(c.month).padStart(2, "0")}`;
-    download(`firescout_calendar_${ym}_${tag()}.csv`, csvBlob(toCSV(rows, cols)));
+    download(`haze_calendar_${ym}_${tag()}.csv`, csvBlob(toCSV(rows, cols)));
     say(`Saved ${ym}.`, "ok");
   }));
 
@@ -145,11 +145,11 @@
     g.fillText(`${active} days with fire · ${total.toLocaleString()} hotspots · peak ${peak && peak.count ? `${peak.count.toLocaleString()} on ${peak.date}` : "none"}`, gx, ly + 66);
     g.fillStyle = MUTED; g.font = `500 14px ${sans}`;
     g.fillText(`${observed} of ${c.days.length} days observed. Colours are relative to this month's busiest day. Counts are satellite fire hotspots (~1 km), not individual fires or area burned.`, gx, ly + 94);
-    g.fillText(`Source: NASA FIRMS fire hotspots via Google Earth Engine · made with firescout on ${new Date().toISOString().slice(0, 10)}`, gx, ly + 116);
+    g.fillText(`Source: NASA FIRMS fire hotspots via Google Earth Engine · made with haze on ${new Date().toISOString().slice(0, 10)}`, gx, ly + 116);
 
     const blob = await new Promise((res) => cv.toBlob(res, "image/png"));
     const ym = `${c.year}-${String(c.month).padStart(2, "0")}`;
-    download(`firescout_calendar_${ym}_${tag()}.png`, blob);
+    download(`haze_calendar_${ym}_${tag()}.png`, blob);
     say(`Saved ${monthName}.`, "ok");
   }));
 

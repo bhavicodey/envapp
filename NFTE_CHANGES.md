@@ -1,4 +1,4 @@
-# FireScout → NFTE World Series of Innovation
+# Haze (formerly Haze) → NFTE World Series of Innovation
 
 **Challenge:** MetLife Foundation Good Health & Well-Being Challenge (SDG 3), Impact League (ages 13–24)
 **Prompt:** create opportunities that make healthy living easier, accessible, and more joyful for all members of your community.
@@ -6,7 +6,7 @@
 
 ## The pivot
 
-FireScout today answers "where are the fires?". For NFTE it answers
+Haze today answers "where are the fires?". For NFTE it answers
 **"Is wildfire smoke affecting the people and places I care about, and what should we do today?"**
 
 Wildfire smoke travels hundreds of kilometres and hurts people who never see a flame, especially kids,
@@ -34,7 +34,7 @@ Thresholds live in `backend/config.py` (`SMOKE_*`). Advice text lives in `backen
 ## Pitch outline (entry form)
 
 - **Problem:** smoke from distant fires harms millions of people who don't know the air near them is unsafe.
-- **Solution:** FireScout turns free NASA and ESA satellite data into a smoke check for the people and places you
+- **Solution:** Haze turns free NASA and ESA satellite data into a smoke check for the people and places you
   care about, in words anyone can understand, with what to do today.
 - **Different because:** it combines fires, smoke and burn scars, compares each place to its own normal, and
   explains what it means for your health, not just an index number.

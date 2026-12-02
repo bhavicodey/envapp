@@ -1,5 +1,5 @@
 @echo off
-title firescout
+title haze
 cd /d "%~dp0"
 
 set "PY="

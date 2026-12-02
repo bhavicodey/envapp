@@ -47,7 +47,7 @@
     const n = store.places.length + store.readings.length;
     q("#saved-status").textContent = !n ? "" : serverOk
       ? "Saved on this computer (data/saved.json) and in this browser."
-      : "Saved in this browser. Start firescout with run.py to also save to data/saved.json.";
+      : "Saved in this browser. Start haze with run.py to also save to data/saved.json.";
   }
 
   // ---------------------------------------------------------------- render
@@ -159,10 +159,10 @@
       smoke_index: v.smoke_index == null ? "" : v.smoke_index.toFixed(2), smoke_level: v.smoke_level,
       signal: v.signal, signal_reason: v.signal_reason, saved_at: r.saved_at }; });
     const text = "﻿" + [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n") + "\r\n";
-    save(`firescout_saved_readings_${new Date().toISOString().slice(0, 10)}.csv`, new Blob([text], { type: "text/csv;charset=utf-8" }));
+    save(`haze_saved_readings_${new Date().toISOString().slice(0, 10)}.csv`, new Blob([text], { type: "text/csv;charset=utf-8" }));
   });
   q("#saved-backup").addEventListener("click", () => {
-    save(`firescout_backup_${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify({ app: "firescout", version: 2, ...store }, null, 1)], { type: "application/json" }));
+    save(`haze_backup_${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify({ app: "firescout", version: 2, ...store }, null, 1)], { type: "application/json" }));
   });
   q("#saved-import").addEventListener("change", async (e) => {
     const f = e.target.files?.[0]; e.target.value = "";
